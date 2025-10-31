@@ -5,10 +5,11 @@ import os
 import time
 import numpy as np
 import cv2
+
 import time
 from keras.models import Sequential
 from keras.layers import Conv2D, MaxPooling2D, Flatten, Dense, Dropout
-from keras import optimizers
+from keras.optimizers import Adam
 import pygame
 
 '''
@@ -133,7 +134,7 @@ def create_model(outputSize):
     model.add(Dropout(rate = 0.5))
     model.add(Dense(512, activation = 'relu'))
     model.add(Dense(units = outputSize, activation = 'softmax'))
-    model.compile(optimizer = optimizers.adam(lr=1e-4), loss = 'categorical_crossentropy', metrics = ['accuracy'])
+    model.compile(optimizer = Adam(learning_rate=1e-4), loss = 'categorical_crossentropy', metrics = ['accuracy'])
 
     return model
 
