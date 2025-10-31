@@ -32,7 +32,7 @@ FONT = cv2.FONT_HERSHEY_SIMPLEX
 
 # Model variables
 NUMBEROFGESTURES = 8
-WEIGHTS_URL = './my_model_weights.h5'
+WEIGHTS_URL = './my_model_weights.weights.h5'
 GESTURE_ENCODING = {0: 'fist', 1: 'five', 2: 'none', 3: 'okay', 4: 'peace', 5: 'rad', 6: 'straight', 7: 'thumbs'}
 
 # OpenCV image processing variables
