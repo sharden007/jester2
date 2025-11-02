@@ -12,6 +12,9 @@ from keras.layers import Conv2D, MaxPooling2D, Flatten, Dense, Dropout
 from keras.optimizers import Adam
 import pygame
 
+# Get the directory where this script is located
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+
 '''
 GLOBAL VARIABLES
 '''
@@ -31,9 +34,9 @@ BARCHARTOFFSET = 8
 FONT = cv2.FONT_HERSHEY_SIMPLEX
 
 # Model variables
-NUMBEROFGESTURES = 8
-WEIGHTS_URL = './my_model_weights.weights.h5'
-GESTURE_ENCODING = {0: 'fist', 1: 'five', 2: 'none', 3: 'okay', 4: 'peace', 5: 'rad', 6: 'straight', 7: 'thumbs'}
+NUMBEROFGESTURES = 5  # Updated to match trained model (fist, five, none, okay, thumbs)
+WEIGHTS_URL = os.path.join(SCRIPT_DIR, 'my_model_weights.weights.h5')
+GESTURE_ENCODING = {0: 'fist', 1: 'five', 2: 'none', 3: 'okay', 4: 'thumbs'}  # Updated for 5 classes
 
 # OpenCV image processing variables
 BGSUBTHRESHOLD = 50
